@@ -1,0 +1,32 @@
+name = "worse"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[observability]
+enabled = true
+
+# Postgres that holds the versioned session store.
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "REPLACE_WITH_HYPERDRIVE_ID"
+
+# D1 stores the account catalog. Passwords are AES-256-GCM encrypted at rest.
+[[d1_databases]]
+binding = "DB"
+database_name = "worse"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Cloudflare Browser Rendering. Required only for credential-based login.
+[browser]
+binding = "BROWSER"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[vars]
+WORSE_LOGIN_URL = "https://www.linkedin.com/login"
+WORSE_VALIDATE_URL = "https://www.linkedin.com/voyager/api/me"
+WORSE_REFRESH_ENABLED = "true"

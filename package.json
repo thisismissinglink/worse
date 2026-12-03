@@ -1,0 +1,29 @@
+{
+  "name": "worse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Credential-backed LinkedIn session provisioner (Cloudflare Worker)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "d1:migrate:local": "wrangler d1 execute worse --local --file migrations/0001_accounts.sql",
+    "d1:migrate": "wrangler d1 execute worse --remote --file migrations/0001_accounts.sql"
+  },
+  "dependencies": {
+    "@cloudflare/puppeteer": "^2.0.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}
